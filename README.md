@@ -51,27 +51,32 @@ docs/     planning, design, testing docs and screenshots
 
 ## Run it locally
 
-You need Node.js 22.12 or newer and MongoDB (local, Docker or a free Atlas cluster).
+You need **Node.js 22.12 or newer** and **MongoDB** (MongoDB Community Server on your computer, or a free MongoDB Atlas cluster).
 
 ```bash
 git clone https://github.com/keinnerquintero-stack/quintero-moving-co.git
 cd quintero-moving-co
-npm run install:all
-
-cp server/.env.example server/.env
-# edit server/.env: set MONGO_URI, and SESSION_SECRET to the output of
-node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
-
-# seed the 50 states + DC, the starter service and an admin account
-ADMIN_EMAIL=you@example.com ADMIN_PASSWORD=choose-a-long-password npm run seed
-
-# terminal 1: API on http://localhost:4000
-npm run dev --prefix server
-# terminal 2: React app on http://localhost:5173 (proxies /api to the server)
-npm run dev --prefix client
+npm run build            # installs server + client and builds the React app
 ```
 
-Sign in with the admin email and password you seeded to reach `/admin`. Customers register at `/register`, or request a quote as a guest at `/quote`.
+Copy `server/.env.example` to `server/.env`, then edit it:
+- `MONGO_URI`: keep the local default, or paste your Atlas connection string
+- `SESSION_SECRET`: paste the output of `node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"`
+- `ADMIN_PASSWORD`: choose a password of 12+ characters
+
+```bash
+npm run seed             # 50 states + DC, starter service, admin, demo customer
+npm start                # open http://localhost:4000
+```
+
+Demo logins after seeding:
+
+| Role | Email | Password |
+|---|---|---|
+| Admin | `admin@quinteromoving.test` (or your `ADMIN_EMAIL`) | your `ADMIN_PASSWORD` |
+| Customer | `customer@quinteromoving.test` | `demo-customer-2026` |
+
+For development with hot reload, run `npm run dev --prefix server` and `npm run dev --prefix client` in two terminals and open http://localhost:5173.
 
 ### Run the tests
 
