@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 
 // Temporary picker for comparing design options. Remove once one is chosen.
-const THEMES = [['kraft', 'Kraft'], ['navy', 'Navy'], ['cream', 'Cream'], ['charcoal', 'Charcoal']]
+const THEMES = [['kraft', 'Kraft'], ['navy', 'Navy'], ['cream', 'Cream'], ['charcoal', 'Charcoal'], ['royal', 'Royal'], ['violet', 'Violet'], ['abyss', 'Abyss']]
 
 function initialTheme() {
   const fromUrl = new URLSearchParams(window.location.search).get('theme')

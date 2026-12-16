@@ -309,7 +309,7 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px
 /* ---------- Design options (switch with the Design picker) ----------
    From the Course 7 StaffHub palettes: two colors that get along plus one
    that pops. The pop color is kept for buttons and small highlights. */
-[data-theme='navy'], [data-theme='cream'], [data-theme='charcoal'] {
+[data-theme]:not([data-theme='kraft']) {
   --display: 'Instrument Serif', Georgia, serif;
   --display-weight: 400;
   --display-tracking: -0.01em;
@@ -341,36 +341,83 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px
   --band-bg: #d8cbb3; --band-ink: #1e1e1c; --band-tile: #1e1e1c; --band-tile-ink: #d8cbb3;
   --tile-on: #1e1e1c; --hero-bg: #1e1e1c; --crate-bg: #d8cbb3; --crate-line: #d8cbb3; --number: #2f6bff;
 }
-:is([data-theme='navy'], [data-theme='charcoal']) .hero { color: #fff; }
-:is([data-theme='navy'], [data-theme='charcoal']) .hero h1 { color: #fff; }
-:is([data-theme='navy'], [data-theme='charcoal']) :is(.hero .lede, .hero-facts li) { color: rgba(255, 255, 255, 0.78); }
-:is([data-theme='navy'], [data-theme='charcoal']) .hero-facts strong { color: #fff; }
-:is([data-theme='navy'], [data-theme='charcoal']) .crate { color: var(--ink); }
+:is([data-theme='navy'], [data-theme='charcoal'], [data-theme='royal'], [data-theme='abyss']) .hero { color: #fff; }
+:is([data-theme='navy'], [data-theme='charcoal'], [data-theme='royal'], [data-theme='abyss']) .hero h1 { color: #fff; }
+:is([data-theme='navy'], [data-theme='charcoal'], [data-theme='royal'], [data-theme='abyss']) :is(.hero .lede, .hero-facts li) { color: rgba(255, 255, 255, 0.78); }
+:is([data-theme='navy'], [data-theme='charcoal'], [data-theme='royal'], [data-theme='abyss']) .hero-facts strong { color: #fff; }
+:is([data-theme='navy'], [data-theme='charcoal'], [data-theme='royal'], [data-theme='abyss']) .crate { color: var(--ink); }
 [data-theme='cream'] .crate, [data-theme='cream'] .crate label { color: #f3eee3; }
 [data-theme='cream'] .crate .field select, [data-theme='cream'] .crate .field input { border-color: #f3eee3; }
 [data-theme='cream'] .crate .field select, [data-theme='cream'] .crate .field input, [data-theme='cream'] .crate .field textarea { color: #111111; background: #f3eee3; }
-:is([data-theme='navy'], [data-theme='cream'], [data-theme='charcoal']) .crate::before { display: none; }
-:is([data-theme='navy'], [data-theme='cream'], [data-theme='charcoal']) .stencil { font-size: clamp(3.6rem, 9vw, 7rem); line-height: 0.92; }
+:is([data-theme]:not([data-theme='kraft'])) .crate::before { display: none; }
+:is([data-theme]:not([data-theme='kraft'])) .stencil { font-size: clamp(3.6rem, 9vw, 7rem); line-height: 0.92; }
 .stencil em { font-style: italic; }
-:is([data-theme='navy'], [data-theme='cream'], [data-theme='charcoal']) .stencil em { color: var(--kraft); }
+:is([data-theme]:not([data-theme='kraft'])) .stencil em { color: var(--kraft); }
 [data-theme] .stencil em { font-style: italic; }
 [data-theme='kraft'] .stencil em, :root:not([data-theme]) .stencil em { font-style: normal; }
-:is([data-theme='navy'], [data-theme='cream'], [data-theme='charcoal']) .logo-word { font-size: 1.9rem; }
-:is([data-theme='navy'], [data-theme='cream'], [data-theme='charcoal']) .steps li { border-top-color: var(--ink); }
-:is([data-theme='navy'], [data-theme='cream'], [data-theme='charcoal']) :is(input, select, textarea) { border-radius: 10px; }
-:is([data-theme='navy'], [data-theme='cream'], [data-theme='charcoal']) :is(.admin-nav a.active, .segmented button[aria-pressed='true']) { background: var(--ink); color: var(--paper); }
-:is([data-theme='navy'], [data-theme='cream'], [data-theme='charcoal']) .count { border-left-color: var(--kraft); }
-:is([data-theme='navy'], [data-theme='cream'], [data-theme='charcoal']) .count strong { font-size: 3rem; }
-:is([data-theme='navy'], [data-theme='cream'], [data-theme='charcoal']) .alert-ok { border-color: var(--ink); }
-:is([data-theme='navy'], [data-theme='cream'], [data-theme='charcoal']) .site-nav a.active { color: var(--ink); text-decoration-color: var(--kraft); }
-:is([data-theme='navy'], [data-theme='cream'], [data-theme='charcoal']) a { color: var(--ink); text-decoration-color: var(--kraft); }
-:is([data-theme='navy'], [data-theme='cream'], [data-theme='charcoal']) .band .btn-secondary { color: var(--band-ink); border-color: var(--band-ink); }
-:is([data-theme='navy'], [data-theme='cream'], [data-theme='charcoal']) .btn-secondary { color: var(--ink); border-color: var(--ink); }
-:is([data-theme='navy'], [data-theme='cream'], [data-theme='charcoal']) .btn-primary { color: var(--btn-ink); }
-:is([data-theme='navy'], [data-theme='cream'], [data-theme='charcoal']) .logo-mark path:nth-child(1) { fill: var(--ink); }
-:is([data-theme='navy'], [data-theme='cream'], [data-theme='charcoal']) .logo-mark path:nth-child(2) { fill: var(--mist); }
-:is([data-theme='navy'], [data-theme='cream'], [data-theme='charcoal']) .logo-mark path:nth-child(3),
-:is([data-theme='navy'], [data-theme='cream'], [data-theme='charcoal']) .logo-mark path:nth-child(4) { fill: var(--kraft); }
+:is([data-theme]:not([data-theme='kraft'])) .logo-word { font-size: 1.9rem; }
+:is([data-theme]:not([data-theme='kraft'])) .steps li { border-top-color: var(--ink); }
+:is([data-theme]:not([data-theme='kraft'])) :is(input, select, textarea) { border-radius: 10px; }
+:is([data-theme]:not([data-theme='kraft'])) :is(.admin-nav a.active, .segmented button[aria-pressed='true']) { background: var(--ink); color: var(--paper); }
+:is([data-theme]:not([data-theme='kraft'])) .count { border-left-color: var(--kraft); }
+:is([data-theme]:not([data-theme='kraft'])) .count strong { font-size: 3rem; }
+:is([data-theme]:not([data-theme='kraft'])) .alert-ok { border-color: var(--ink); }
+:is([data-theme]:not([data-theme='kraft'])) .site-nav a.active { color: var(--ink); text-decoration-color: var(--kraft); }
+:is([data-theme]:not([data-theme='kraft'])) a { color: var(--ink); text-decoration-color: var(--kraft); }
+:is([data-theme]:not([data-theme='kraft'])) .band .btn-secondary { color: var(--band-ink); border-color: var(--band-ink); }
+:is([data-theme]:not([data-theme='kraft'])) .btn-secondary { color: var(--ink); border-color: var(--ink); }
+:is([data-theme]:not([data-theme='kraft'])) .btn-primary { color: var(--btn-ink); }
+:is([data-theme]:not([data-theme='kraft'])) .logo-mark path:nth-child(1) { fill: var(--ink); }
+:is([data-theme]:not([data-theme='kraft'])) .logo-mark path:nth-child(2) { fill: var(--mist); }
+:is([data-theme]:not([data-theme='kraft'])) .logo-mark path:nth-child(3),
+:is([data-theme]:not([data-theme='kraft'])) .logo-mark path:nth-child(4) { fill: var(--kraft); }
+
+/* Design options from the Instagram reel: one dark or light base, one
+   supporting color for glow and highlights, one pop color for buttons. */
+:root[data-theme='royal'] {
+  --ink: #111216; --ink-soft: #565a66; --paper: #f7f8fc; --mist: #eceef6; --line: #d6d9e6;
+  --spruce: #2448ff; --spruce-dark: #111216; --spruce-wash: #e6eaff;
+  --kraft: #ff7a1a; --kraft-light: #ffe7d6;
+  --heading: #111216; --btn-bg: #ff7a1a; --btn-hover: #ff8f3d; --btn-ink: #111216;
+  --band-bg: #111216; --band-ink: #eef0f8; --band-tile: #2448ff; --band-tile-ink: #ffffff;
+  --tile-on: #2448ff; --tile-on-ink: #fff; --crate-bg: #ffffff; --crate-line: #ffffff; --number: #2448ff;
+  --hero-bg: radial-gradient(60rem 26rem at 78% 110%, rgba(36, 72, 255, 0.55), transparent 60%), radial-gradient(30rem 18rem at 10% -10%, rgba(36, 72, 255, 0.25), transparent 70%), #08090c;
+  --display: 'Big Shoulders Display', 'Arial Narrow', sans-serif; --display-weight: 800; --display-tracking: 0.005em;
+  --sans: 'Inter', system-ui, sans-serif; --radius-control: 8px; --radius-panel: 12px;
+}
+[data-theme='royal'] h1 { text-transform: uppercase; }
+:root[data-theme='royal'] .stencil em { font-style: normal; color: #5b78ff; }
+[data-theme='royal'] .crate { box-shadow: 0 0 0 1px rgba(36, 72, 255, 0.5), 0 20px 60px rgba(36, 72, 255, 0.35); }
+
+:root[data-theme='violet'] {
+  --ink: #1b1238; --ink-soft: #5d5478; --paper: #fbfaff; --mist: #f2effc; --line: #e0daf3;
+  --spruce: #6c4cff; --spruce-dark: #1b1238; --spruce-wash: #eee9ff;
+  --kraft: #ff4fb8; --kraft-light: #ffe3f3;
+  --heading: #1b1238; --btn-bg: #ff4fb8; --btn-hover: #ff70c6; --btn-ink: #1b1238;
+  --band-bg: linear-gradient(115deg, #6c4cff, #b04fe6 55%, #ff4fb8); --band-ink: #ffffff; --band-tile: #ffffff; --band-tile-ink: #1b1238;
+  --tile-on: #6c4cff; --tile-on-ink: #fff; --crate-bg: rgba(255, 255, 255, 0.82); --crate-line: #e0daf3; --number: #6c4cff;
+  --hero-bg: radial-gradient(40rem 22rem at 0% 100%, rgba(255, 79, 184, 0.45), transparent 65%), radial-gradient(44rem 26rem at 45% 120%, rgba(108, 76, 255, 0.4), transparent 65%), #fbfaff;
+  --display: 'Sora', system-ui, sans-serif; --display-weight: 300; --display-tracking: -0.03em;
+  --sans: 'Inter', system-ui, sans-serif; --radius-control: 999px; --radius-panel: 22px;
+}
+[data-theme='violet'] h1 { text-transform: uppercase; }
+:root[data-theme='violet'] .stencil em { font-style: normal; font-weight: 600; background: linear-gradient(90deg, #6c4cff, #ff4fb8); -webkit-background-clip: text; background-clip: text; color: transparent; }
+[data-theme='violet'] .crate { backdrop-filter: blur(14px); box-shadow: 0 24px 60px rgba(108, 76, 255, 0.18); border: 1px solid #fff; }
+
+:root[data-theme='abyss'] {
+  --ink: #0b1330; --ink-soft: #4c5677; --paper: #f6fbfb; --mist: #e8f5f3; --line: #cfe3e0;
+  --spruce: #0b1330; --spruce-dark: #0b1330; --spruce-wash: #dcf7f0;
+  --kraft: #ffafcc; --kraft-light: #ffe6ef;
+  --heading: #0b1330; --btn-bg: #ffafcc; --btn-hover: #ffc4da; --btn-ink: #0b1330;
+  --band-bg: #0b1330; --band-ink: #e6f6f3; --band-tile: #4fe3c1; --band-tile-ink: #0b1330;
+  --tile-on: #0b1330; --tile-on-ink: #4fe3c1; --crate-bg: #ffffff; --crate-line: #ffffff; --number: #18b394;
+  --hero-bg: radial-gradient(50rem 24rem at 70% 115%, rgba(79, 227, 193, 0.5), transparent 62%), radial-gradient(26rem 16rem at 15% 0%, rgba(79, 227, 193, 0.14), transparent 70%), #0b1330;
+  --display: 'Sora', system-ui, sans-serif; --display-weight: 600; --display-tracking: -0.035em;
+  --sans: 'Inter', system-ui, sans-serif; --radius-control: 999px; --radius-panel: 18px;
+}
+:root[data-theme='abyss'] .stencil em { font-style: normal; color: #4fe3c1; }
+[data-theme='abyss'] .crate { box-shadow: 0 20px 60px rgba(79, 227, 193, 0.25); }
+:root:is([data-theme='violet'], [data-theme='abyss']) .stencil { font-size: clamp(2.6rem, 5.4vw, 4.3rem); line-height: 1; }
 
 .theme-picker { position: fixed; right: 1rem; bottom: 1rem; z-index: 20; display: flex; align-items: center; gap: 0.25rem; padding: 0.35rem; background: #fff; color: #111; border: 1px solid #ccc; border-radius: 999px; box-shadow: 0 6px 24px rgba(0, 0, 0, 0.15); font: 0.85rem/1.2 system-ui, sans-serif; }
 .theme-picker span { padding: 0 0.5rem; font-weight: 600; }
