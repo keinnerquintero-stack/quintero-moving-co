@@ -30,7 +30,7 @@ export async function seedAdmin(email, password) {
   return admin;
 }
 
-export const DEMO_CUSTOMER = { name: 'Dana Demo', email: 'customer@quinteromoving.test', password: 'demo-customer-2026', phone: '555-010-4242' };
+export const DEMO_CUSTOMER = { name: 'Dana Demo', email: 'customer@quinteromoving.test', password: 'demo-customer-2026', phone: '+1 (555) 010-4242' };
 
 // A demo customer with two sample requests so the dashboards are not empty.
 export async function seedDemo() {

@@ -40,6 +40,19 @@ describe('quote request to booking flow', () => {
     assert.equal(guestInquiry.estimate.total, 2500);
     assert.equal(guestInquiry.status, 'new');
     assert.equal(guestInquiry.customer, undefined);
+    assert.equal(guestInquiry.contact.phone, '+1 (555) 010-2000');
+  });
+
+  it('normalizes phone formats and rejects non-US numbers', async () => {
+    const { formatUsPhone } = await import('../src/validators/common.js');
+    assert.equal(formatUsPhone('407.555.1234'), '+1 (407) 555-1234');
+    assert.equal(formatUsPhone('+1 407 555 1234'), '+1 (407) 555-1234');
+    assert.equal(formatUsPhone('14075551234'), '+1 (407) 555-1234');
+    assert.equal(formatUsPhone('555-1234'), null);
+    assert.equal(formatUsPhone('1075551234'), null);
+    const res = await client(ctx.app).post('/api/inquiries').send(request({ contact: { name: 'P', email: 'p@example.com', phone: '12345' } }));
+    assert.equal(res.status, 400);
+    assert.ok(res.body.error.details.some((d) => d.field === 'contact.phone'));
   });
 
   it('rejects a duplicate open request for the same email, pickup and date', async () => {
@@ -167,9 +180,9 @@ describe('quote request to booking flow', () => {
     assert.equal(list.body.customers.length, 1);
     assert.equal(list.body.customers[0].passwordHash, undefined);
     const upd = await admin.patch(`/api/customers/${list.body.customers[0]._id}`).send({ phone: '555-777-8888' });
-    assert.equal(upd.body.customer.phone, '555-777-8888');
+    assert.equal(upd.body.customer.phone, '+1 (555) 777-8888');
     const fix = await admin.patch(`/api/inquiries/${guestInquiry._id}`).send({ contact: { phone: '555-123-4567' }, boxes: 55 });
-    assert.equal(fix.body.inquiry.contact.phone, '555-123-4567');
+    assert.equal(fix.body.inquiry.contact.phone, '+1 (555) 123-4567');
     assert.equal(fix.body.inquiry.boxes, 55);
   });
 
