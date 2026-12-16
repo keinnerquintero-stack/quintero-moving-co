@@ -6,6 +6,6 @@ export default defineConfig({
   server: {
     port: 5173,
     // During development the API runs separately on port 4000.
-    proxy: { '/api': 'http://localhost:4000' },
+    proxy: { '/api': 'http://127.0.0.1:4000' },
   },
 })
