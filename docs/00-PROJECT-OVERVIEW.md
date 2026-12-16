@@ -1,12 +1,12 @@
 # Project Overview: Moving Company Web App (Course 9 Portfolio Project)
 
-**Status:** Phase 01 Discovery complete, Phase 02 plan drafted, waiting on scope confirmation.
+**Status:** Scope approved 2026-12-16. API and React app built and tested; waiting on photos, then deploy.
 **Last updated:** 2026-12-16
 
 ## What we are building
 An online application for a packers-and-movers company whose leads have declined for three quarters. Customers can submit an inquiry, get a quote based on the details they give, and book a moving date. Admins manage the service areas, the moving dates, the customer contacts, and they price and confirm quotes and bookings.
 
-Working name: **to be chosen** (the instructor asked students to rename the project so deployed apps from the same brief don't collide). Suggestions in 02-ARCHITECTURE-AND-PLANNING.md.
+Name: **Quintero Moving Co.** Service area: all 50 US states plus DC (each can be switched off by an admin).
 
 ## Program context
 - UCSB PaCE Full Stack Development with Generative AI (Simplilearn), Course 9 "FSD: Portfolio Project", option 3 "Moving Company" (capstone project 3).
@@ -23,4 +23,6 @@ Working name: **to be chosen** (the instructor asked students to rename the proj
 |---|---|
 | 01-DISCOVERY-AND-REQUIREMENTS.md | 01 Discovery |
 | 02-ARCHITECTURE-AND-PLANNING.md | 02 Architecture and plan |
+| 03-UX-UI-DESIGN.md | Design system and photo specs |
+| 05-TESTING-AND-QA.md | Test results |
 | decisions/ARCHITECTURE-DECISIONS.md | ADR log |

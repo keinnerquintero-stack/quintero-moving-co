@@ -67,12 +67,12 @@ Turn the official problem statement and the instructor's Dec 10 interpretation i
 - Booking references the quote and a moving date slot.
 - Both roles see the quote; only admins edit price; customers accept or decline.
 
-## 7. Open decisions (need Keinner)
-1. Project / brand name.
-2. City or region for the one active service area.
-3. GitHub repo: create a new private repo under keinnerquintero-stack now (made public at submission time), or Keinner creates it.
-4. Admin UI in React (recommended) vs Compass-only.
-5. Guest quote requests allowed in addition to registered customers (recommended yes).
+## 7. Decisions (confirmed by Keinner 2026-12-16)
+1. Name: Quintero Moving Co.
+2. Service area: the whole United States (50 states + DC).
+3. Repo: github.com/keinnerquintero-stack/quintero-moving-co
+4. Admin UI in React: yes.
+5. Guest quote requests: yes.
 
 ## 8. Risks and unknowns
 - No due date, rubric or pass mark has been stated by the program.
