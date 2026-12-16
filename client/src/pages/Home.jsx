@@ -24,7 +24,7 @@ export default function Home() {
       <section className="hero">
         <div className="wrap hero-grid">
           <div className="hero-copy">
-            <h1 className="stencil">Every box.<br />Every state.</h1>
+            <h1 className="stencil">Every box.<br /><em>Every</em> state.</h1>
             <p className="lede">Tell us where you are going and how much you are bringing. You get an estimate right away, a firm quote from our team, and a moving date you pick yourself.</p>
             <ul className="hero-facts">
               <li><strong>{active.length || 51}</strong> states and DC served</li>

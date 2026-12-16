@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router'
 import { useAuth } from '../lib/auth.jsx'
 import Logo from './Logo.jsx'
+import ThemePicker from './ThemePicker.jsx'
 
 const YEAR = new Date().getFullYear()
 
@@ -54,6 +55,7 @@ export default function Layout() {
           <p className="fine">© {YEAR} Quintero Moving Co. A course portfolio project.</p>
         </div>
       </footer>
+      <ThemePicker />
     </>
   )
 }
