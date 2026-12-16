@@ -1,6 +1,5 @@
 import { Router } from 'express';
 import { body } from '../middleware/validate.js';
-import { requireAuth } from '../middleware/auth.js';
 import { registerSchema, loginSchema } from '../validators/auth.js';
 import { registerCustomer, authenticate } from '../services/auth.js';
 import { startSession, endSession } from '../utils/session.js';
@@ -27,7 +26,8 @@ export function authRouter(limiter) {
     res.status(204).end();
   });
 
-  r.get('/me', requireAuth, (req, res) => res.json({ user: req.user }));
+  // 200 with user: null when signed out, so the client can check quietly.
+  r.get('/me', (req, res) => res.json({ user: req.user ?? null }));
 
   return r;
 }

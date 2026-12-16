@@ -51,7 +51,7 @@ describe('auth', () => {
     const c = await signIn(ctx.app, 'ana@example.com', 'long-enough-pw');
     assert.equal((await c.get('/api/auth/me')).status, 200);
     assert.equal((await c.post('/api/auth/logout')).status, 204);
-    assert.equal((await c.get('/api/auth/me')).status, 401);
+    assert.equal((await c.get('/api/auth/me')).body.user, null);
   });
 
   it('blocks state-changing requests without the app header', async () => {
