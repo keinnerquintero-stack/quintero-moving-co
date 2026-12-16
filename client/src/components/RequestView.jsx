@@ -4,6 +4,7 @@ import { addressLine, addDays, formatDay, formatMoney, todayLocal, SPECIAL_ITEMS
 import StatusBadge from './StatusBadge.jsx'
 import Estimate from './Estimate.jsx'
 import { FormError } from './Field.jsx'
+import { displayPhone } from '../lib/phone.js'
 
 // Customer-facing view of one request, used by guests (with proof) and
 // signed-in customers. `onChange` reloads the data after an action.
@@ -119,7 +120,7 @@ export default function RequestView({ bundle, proof = {}, onChange }) {
           <dt>Size</dt><dd>{inquiry.rooms} rooms, about {inquiry.boxes} boxes</dd>
           {inquiry.specialItems?.length > 0 && <><dt>Special items</dt><dd>{inquiry.specialItems.map((i) => SPECIAL_ITEMS[i]).join(', ')}</dd></>}
           {inquiry.notes && <><dt>Notes</dt><dd>{inquiry.notes}</dd></>}
-          <dt>Contact</dt><dd>{inquiry.contact.name}, {inquiry.contact.email}, {inquiry.contact.phone}</dd>
+          <dt>Contact</dt><dd>{inquiry.contact.name}, {inquiry.contact.email}, {displayPhone(inquiry.contact.phone)}</dd>
         </dl>
       </section>
     </div>

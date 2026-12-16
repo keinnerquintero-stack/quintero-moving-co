@@ -3,7 +3,8 @@ import { Link, useSearchParams } from 'react-router'
 import { api } from '../lib/api.js'
 import { useApi } from '../lib/useApi.js'
 import { useAuth } from '../lib/auth.jsx'
-import { Field, FormError } from '../components/Field.jsx'
+import { Field, FormError, PhoneField } from '../components/Field.jsx'
+import { displayPhone } from '../lib/phone.js'
 import Estimate from '../components/Estimate.jsx'
 import { SPECIAL_ITEMS, addDays, formatDay, todayLocal } from '../lib/format.js'
 
@@ -15,7 +16,7 @@ export default function Quote() {
   const { data } = useApi('/api/service-areas?active=true')
   const states = data?.areas ?? []
   const [form, setForm] = useState({
-    contact: { name: user?.name ?? '', email: user?.email ?? '', phone: user?.phone ?? '' },
+    contact: { name: user?.name ?? '', email: user?.email ?? '', phone: displayPhone(user?.phone) },
     pickup: emptyAddress(params.get('from') ?? ''),
     destination: emptyAddress(params.get('to') ?? ''),
     preferredDate: params.get('date') ?? '',
@@ -114,7 +115,7 @@ export default function Quote() {
           <Field label="Full name" autoComplete="name" required value={form.contact.name} onChange={setPath('contact.name')} error={errors['contact.name']} />
           <div className="row-2">
             <Field label="Email" type="email" autoComplete="email" required value={form.contact.email} onChange={setPath('contact.email')} error={errors['contact.email']} />
-            <Field label="Phone" type="tel" autoComplete="tel" required value={form.contact.phone} onChange={setPath('contact.phone')} error={errors['contact.phone']} />
+            <PhoneField label="Phone" required value={form.contact.phone} onChange={(v) => setPath('contact.phone')({ target: { value: v } })} error={errors['contact.phone']} />
           </div>
         </fieldset>
         <button className="btn btn-primary btn-large" type="submit" disabled={busy}>{busy ? 'Sending…' : 'Send my quote request'}</button>

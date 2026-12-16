@@ -4,7 +4,8 @@ import { useApi } from '../../lib/useApi.js'
 import { api } from '../../lib/api.js'
 import StatusBadge from '../../components/StatusBadge.jsx'
 import Estimate from '../../components/Estimate.jsx'
-import { Field, FormError } from '../../components/Field.jsx'
+import { Field, FormError, PhoneField } from '../../components/Field.jsx'
+import { displayPhone } from '../../lib/phone.js'
 import { addressLine, formatDay, formatMoney, SPECIAL_ITEMS } from '../../lib/format.js'
 
 export default function RequestDetail() {
@@ -63,7 +64,7 @@ export default function RequestDetail() {
 }
 
 function ContactEditor({ inquiry, onSaved }) {
-  const [form, setForm] = useState({ ...inquiry.contact, rooms: inquiry.rooms, boxes: inquiry.boxes })
+  const [form, setForm] = useState({ ...inquiry.contact, phone: displayPhone(inquiry.contact.phone), rooms: inquiry.rooms, boxes: inquiry.boxes })
   const [errors, setErrors] = useState({})
   const [error, setError] = useState('')
   const [msg, setMsg] = useState('')
@@ -91,7 +92,7 @@ function ContactEditor({ inquiry, onSaved }) {
       <Field label="Name" value={form.name} onChange={set('name')} error={errors['contact.name']} />
       <div className="row-2">
         <Field label="Email" type="email" value={form.email} onChange={set('email')} error={errors['contact.email']} />
-        <Field label="Phone" type="tel" value={form.phone} onChange={set('phone')} error={errors['contact.phone']} />
+        <PhoneField label="Phone" value={form.phone} onChange={(v) => setForm({ ...form, phone: v })} error={errors['contact.phone']} />
       </div>
       <div className="row-2">
         <Field label="Rooms" type="number" min={1} max={15} value={form.rooms} onChange={set('rooms')} error={errors.rooms} />

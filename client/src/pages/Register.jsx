@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router'
 import { useAuth } from '../lib/auth.jsx'
-import { Field, FormError } from '../components/Field.jsx'
+import { Field, FormError, PhoneField } from '../components/Field.jsx'
 
 export default function Register() {
   const { register } = useAuth()
@@ -34,7 +34,7 @@ export default function Register() {
         <FormError error={error} />
         <Field label="Full name" autoComplete="name" required value={form.name} onChange={set('name')} error={errors.name} />
         <Field label="Email" type="email" autoComplete="email" required value={form.email} onChange={set('email')} error={errors.email} />
-        <Field label="Phone (optional)" type="tel" autoComplete="tel" value={form.phone} onChange={set('phone')} error={errors.phone} />
+        <PhoneField label="Phone (optional)" value={form.phone} onChange={(v) => setForm({ ...form, phone: v })} error={errors.phone} />
         <Field label="Password" type="password" autoComplete="new-password" required hint="At least 10 characters" value={form.password} onChange={set('password')} error={errors.password} />
         <button className="btn btn-primary" disabled={busy}>{busy ? 'Creating…' : 'Create account'}</button>
         <p className="hint">Already have one? <Link to="/login">Sign in</Link></p>

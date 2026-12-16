@@ -48,7 +48,7 @@ export default function Layout() {
             <p>Licensed interstate mover serving all 50 states and Washington, DC.</p>
           </div>
           <div>
-            <p><strong>Call us</strong><br /><a href="tel:+18005550188">(800) 555-0188</a></p>
+            <p><strong>Call us</strong><br /><a href="tel:+18005550188">+1 (800) 555-0188</a></p>
             <p><strong>Office hours</strong><br />Mon to Sat, 7 AM to 7 PM</p>
           </div>
           <p className="fine">© {YEAR} Quintero Moving Co. A course portfolio project.</p>

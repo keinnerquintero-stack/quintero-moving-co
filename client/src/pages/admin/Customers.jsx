@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useApi } from '../../lib/useApi.js'
 import { api } from '../../lib/api.js'
+import { displayPhone, formatPhoneInput } from '../../lib/phone.js'
 
 export default function Customers() {
   const [q, setQ] = useState('')
@@ -44,7 +45,7 @@ export default function Customers() {
               <tr key={c._id}>
                 <td><input aria-label="Name" value={editing.name} onChange={(e) => setEditing({ ...editing, name: e.target.value })} /></td>
                 <td><input aria-label="Email" type="email" value={editing.email} onChange={(e) => setEditing({ ...editing, email: e.target.value })} /></td>
-                <td><input aria-label="Phone" type="tel" value={editing.phone ?? ''} onChange={(e) => setEditing({ ...editing, phone: e.target.value })} /></td>
+                <td><input aria-label="Phone" type="tel" value={editing.phone ?? ''} placeholder="+1 (555) 555-5555" onChange={(e) => setEditing({ ...editing, phone: formatPhoneInput(e.target.value) })} /></td>
                 <td>{c.inquiries}</td>
                 <td />
                 <td className="row-actions">
@@ -54,9 +55,9 @@ export default function Customers() {
               </tr>
             ) : (
               <tr key={c._id}>
-                <td>{c.name}</td><td>{c.email}</td><td>{c.phone ?? '—'}</td><td>{c.inquiries}</td>
+                <td>{c.name}</td><td>{c.email}</td><td>{c.phone ? displayPhone(c.phone) : '—'}</td><td>{c.inquiries}</td>
                 <td>{new Date(c.createdAt).toLocaleDateString()}</td>
-                <td><button className="link-button" onClick={() => { setEditing(c); setMsg('') }}>Edit</button></td>
+                <td><button className="link-button" onClick={() => { setEditing({ ...c, phone: displayPhone(c.phone) }); setMsg('') }}>Edit</button></td>
               </tr>
             ))}
           </tbody>

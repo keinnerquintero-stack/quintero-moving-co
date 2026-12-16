@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useSearchParams } from 'react-router'
 import { useApi } from '../../lib/useApi.js'
 import { api } from '../../lib/api.js'
+import { displayPhone } from '../../lib/phone.js'
 import StatusBadge from '../../components/StatusBadge.jsx'
 import { formatDay, formatMoney } from '../../lib/format.js'
 
@@ -48,7 +49,7 @@ export default function Bookings() {
               <tr key={b._id}>
                 <td>{formatDay(b.moveDate)}</td>
                 <td>{b.referenceCode}</td>
-                <td>{b.inquiry.contact.name}<br /><span className="hint">{b.inquiry.contact.phone}</span></td>
+                <td>{b.inquiry.contact.name}<br /><span className="hint">{displayPhone(b.inquiry.contact.phone)}</span></td>
                 <td>{b.inquiry.pickup.city}, {b.inquiry.pickup.state} to {b.inquiry.destination.city}, {b.inquiry.destination.state}</td>
                 <td>{formatMoney(b.total)}</td>
                 <td><StatusBadge status={b.status} /></td>

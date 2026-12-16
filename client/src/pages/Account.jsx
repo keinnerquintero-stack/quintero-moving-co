@@ -5,7 +5,8 @@ import { api } from '../lib/api.js'
 import { useAuth } from '../lib/auth.jsx'
 import StatusBadge from '../components/StatusBadge.jsx'
 import RequestView from '../components/RequestView.jsx'
-import { Field, FormError } from '../components/Field.jsx'
+import { Field, FormError, PhoneField } from '../components/Field.jsx'
+import { displayPhone } from '../lib/phone.js'
 import { formatDay, formatMoney } from '../lib/format.js'
 
 export function Account() {
@@ -59,7 +60,7 @@ export function Account() {
 
 function Profile() {
   const { user, setUser } = useAuth()
-  const [form, setForm] = useState({ name: user.name, phone: user.phone ?? '' })
+  const [form, setForm] = useState({ name: user.name, phone: displayPhone(user.phone) })
   const [errors, setErrors] = useState({})
   const [msg, setMsg] = useState('')
   const [error, setError] = useState('')
@@ -83,7 +84,7 @@ function Profile() {
         <FormError error={error} />
         {msg && <div className="alert alert-ok" role="status">{msg}</div>}
         <Field label="Full name" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} error={errors.name} />
-        <Field label="Phone" type="tel" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} error={errors.phone} />
+        <PhoneField label="Phone" value={form.phone} onChange={(v) => setForm({ ...form, phone: v })} error={errors.phone} />
         <p className="hint">Email: {user.email}</p>
         <button className="btn btn-secondary">Save details</button>
       </form>
