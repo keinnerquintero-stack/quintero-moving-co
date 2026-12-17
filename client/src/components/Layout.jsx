@@ -2,7 +2,6 @@ import { useState } from 'react'
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router'
 import { useAuth } from '../lib/auth.jsx'
 import Logo from './Logo.jsx'
-import ThemePicker from './ThemePicker.jsx'
 import QuotePopup from './QuotePopup.jsx'
 
 const YEAR = new Date().getFullYear()
@@ -67,7 +66,6 @@ export default function Layout() {
         <Link to="/quote" className="btn btn-primary">Free quote</Link>
       </div>
       <QuotePopup />
-      <ThemePicker />
     </>
   )
 }
