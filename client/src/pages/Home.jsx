@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link, useNavigate } from 'react-router'
 import Photo from '../components/Photo.jsx'
 import StateMap from '../components/StateMap.jsx'
+import { CtaBand, Faq, Reviews, ServiceHighlights, TrustBar } from '../components/HomeSections.jsx'
 import { useApi } from '../lib/useApi.js'
 import { addDays, todayLocal } from '../lib/format.js'
 
@@ -21,7 +22,7 @@ export default function Home() {
 
   return (
     <>
-      <section className="hero">
+      <section className="hero hero-photo-bg">
         <div className="wrap hero-grid">
           <div className="hero-copy">
             <h1 className="stencil">Every box.<br /><em>Every</em> state.</h1>
@@ -57,8 +58,8 @@ export default function Home() {
         </div>
       </section>
 
-      <Photo slot="hero" className="hero-photo" alt="Our crew loading a Quintero Moving Co. truck"
-        spec="Hero photo: crew loading a truck. Landscape, 2400 × 1000 px." />
+      <TrustBar />
+      <ServiceHighlights />
 
       <section className="wrap section">
         <h2>How booking works</h2>
@@ -95,9 +96,21 @@ export default function Home() {
         <div>
           <h2>Packed like it is ours</h2>
           <p>Every full-service move includes furniture padding, floor protection, and disassembly and reassembly of beds and tables. Pianos, safes and artwork get their own handling plan.</p>
+          <ul className="checklist">
+            <li>Background-checked, trained crews</li>
+            <li>Furniture pads and floor protection included</li>
+            <li>Beds and tables taken apart and put back together</li>
+            <li>Transparent pricing with no surprise fees</li>
+            <li>Licensed and insured for interstate moves</li>
+            <li>Clean, fully equipped trucks</li>
+          </ul>
           <Link to="/services" className="btn btn-secondary">View services and pricing</Link>
         </div>
       </section>
+
+      <Reviews />
+      <Faq />
+      <CtaBand />
     </>
   )
 }
