@@ -181,12 +181,14 @@ img { max-width: 100%; display: block; }
 /* US state map */
 .us-map { width: 100%; max-width: 46rem; height: auto; display: block;
   --map-on: var(--tile-on); --map-on-ink: var(--tile-on-ink); --map-off: color-mix(in srgb, var(--ink) 22%, transparent); --map-off-ink: var(--ink); --map-stroke: var(--paper); --map-line: var(--ink-soft); }
-.band .us-map { --map-on: var(--band-tile); --map-on-ink: var(--band-tile-ink); --map-off: rgba(255, 255, 255, 0.12); --map-off-ink: var(--band-ink); --map-stroke: var(--band-solid, rgba(0, 0, 0, 0.35)); --map-line: var(--band-ink); }
+.band .us-map { --map-on: var(--band-tile); --map-on-ink: var(--band-tile-ink); --map-off: rgba(255, 255, 255, 0.28); --map-off-ink: var(--band-ink); --map-stroke: var(--band-solid, rgba(0, 0, 0, 0.35)); --map-line: var(--band-ink); }
 .us-map .state path { stroke: var(--map-stroke); stroke-width: 1.2; stroke-linejoin: round; transition: filter 0.15s; }
 .us-map .state.on path { fill: var(--map-on); }
 .us-map .state.off path { fill: var(--map-off); }
-.us-map text { font: 700 13px/1 var(--sans); text-anchor: middle; dominant-baseline: central; pointer-events: none; fill: var(--map-on-ink); }
-.us-map .state.off text { fill: var(--map-off-ink); opacity: 0.8; }
+.us-map text { font: 700 17px/1 var(--sans); text-anchor: middle; dominant-baseline: central; pointer-events: none; fill: var(--map-on-ink); }
+.us-map .state.off text { fill: var(--map-off-ink); }
+.us-map .state.off path { stroke: var(--map-line); stroke-dasharray: 4 3; }
+.us-map text.callout { font-size: 15px; }
 .us-map text.callout { text-anchor: start; fill: var(--map-line); }
 .us-map line { stroke: var(--map-line); stroke-width: 0.8; opacity: 0.6; }
 .us-map [role='button'] { cursor: pointer; outline: none; }
@@ -558,6 +560,9 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px
 :root[data-theme] .site-footer .logo-mark path:nth-child(1) { fill: var(--footer-ink); }
 :root[data-theme] .site-footer .logo-mark path:nth-child(3),
 :root[data-theme] .site-footer .logo-mark path:nth-child(4) { fill: var(--stripe); }
+
+:root[data-theme] .logo-sub { margin-top: 0.35em; }
+:root[data-theme='royal'] .logo-sub { margin-top: 0.15em; }
 
 .theme-picker { position: fixed; right: 1rem; bottom: 1rem; z-index: 20; display: flex; align-items: center; gap: 0.25rem; padding: 0.35rem; background: #fff; color: #111; border: 1px solid #ccc; border-radius: 999px; box-shadow: 0 6px 24px rgba(0, 0, 0, 0.15); font: 0.85rem/1.2 system-ui, sans-serif; }
 .theme-picker span { padding: 0 0.5rem; font-weight: 600; }
