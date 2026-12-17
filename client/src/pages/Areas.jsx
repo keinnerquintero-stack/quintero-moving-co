@@ -12,7 +12,7 @@ export default function Areas() {
   return (
     <div className="wrap page">
       <h1>Where we move</h1>
-      <p className="lede">Select a state to check it. Filled squares are states where you can book a pickup today.</p>
+      <p className="lede">Select a state to check it. Filled-in states are the ones where you can book a pickup today.</p>
       {loading && <p className="loading" role="status">Loading map…</p>}
       {error && <div className="alert alert-error" role="alert">{error.message}</div>}
       <div className="split split-map">

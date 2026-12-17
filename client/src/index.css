@@ -178,7 +178,23 @@ img { max-width: 100%; display: block; }
 .admin-split { align-items: start; }
 @media (max-width: 860px) { .split, .split-photo, .split-map { grid-template-columns: 1fr; gap: 2rem; } }
 
-/* State tile map */
+/* US state map */
+.us-map { width: 100%; max-width: 46rem; height: auto; display: block;
+  --map-on: var(--tile-on); --map-on-ink: var(--tile-on-ink); --map-off: color-mix(in srgb, var(--ink) 22%, transparent); --map-off-ink: var(--ink); --map-stroke: var(--paper); --map-line: var(--ink-soft); }
+.band .us-map { --map-on: var(--band-tile); --map-on-ink: var(--band-tile-ink); --map-off: rgba(255, 255, 255, 0.12); --map-off-ink: var(--band-ink); --map-stroke: var(--band-solid, rgba(0, 0, 0, 0.35)); --map-line: var(--band-ink); }
+.us-map .state path { stroke: var(--map-stroke); stroke-width: 1.2; stroke-linejoin: round; transition: filter 0.15s; }
+.us-map .state.on path { fill: var(--map-on); }
+.us-map .state.off path { fill: var(--map-off); }
+.us-map text { font: 700 13px/1 var(--sans); text-anchor: middle; dominant-baseline: central; pointer-events: none; fill: var(--map-on-ink); }
+.us-map .state.off text { fill: var(--map-off-ink); opacity: 0.8; }
+.us-map text.callout { text-anchor: start; fill: var(--map-line); }
+.us-map line { stroke: var(--map-line); stroke-width: 0.8; opacity: 0.6; }
+.us-map [role='button'] { cursor: pointer; outline: none; }
+.us-map [role='button']:hover path { filter: brightness(1.15); }
+.us-map [role='button']:focus-visible path, .us-map .state.selected path { stroke: var(--kraft); stroke-width: 3.5; }
+.us-map .state.selected { paint-order: stroke; }
+
+/* State tile map (legacy) */
 .state-map { display: grid; grid-template-columns: repeat(11, 1fr); gap: 4px; max-width: 34rem; width: 100%; }
 .tile { aspect-ratio: 1; display: grid; place-items: center; font-size: clamp(0.6rem, 1.6vw, 0.82rem); font-weight: 700; border-radius: 3px; border: 1px solid var(--line); font-family: var(--sans); padding: 0; }
 .tile.on { background: var(--tile-on); color: var(--tile-on-ink); border-color: var(--tile-on); }
@@ -462,7 +478,7 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px
   --surface: #eceef7; --card-bg: #ffffff;
   --head-bg: #0c0e18; --head-ink: #ffffff; --head-soft: rgba(255, 255, 255, 0.75);
   --steps-bg: #2448ff; --steps-card: #ffffff; --steps-ink: #111216;
-  --feature-bg: #111216; --feature-ink: #eef0f8;
+  --feature-bg: #dfe5ff; --feature-ink: #111216;
   --footer-bg: #08090c; --footer-ink: #eef0f8;
   --count-bg: #111216; --count-ink: #eef0f8; --count-num: #ff7a1a;
   --ph-bg: radial-gradient(40rem 20rem at 85% 110%, #ff7a1a, transparent 60%), linear-gradient(135deg, #08090c, #2448ff 70%); --stripe: #ff7a1a;

@@ -1,24 +1,33 @@
-import { STATE_TILES } from '../lib/states.js'
+import { US_STATES } from '../lib/us-map.js'
 
-// Tile-grid map of the US. Each state is one square; active states are filled.
+// Map of the US drawn from Census state boundaries. Active states are
+// filled; with onSelect, every state is a keyboard-focusable button.
 export default function StateMap({ areas, onSelect, selected }) {
   const byCode = new Map(areas.map((a) => [a.code, a]))
   return (
-    <div className="state-map" role="list" aria-label="States we serve">
-      {Object.entries(STATE_TILES).map(([code, [row, col]]) => {
+    <svg className="us-map" viewBox="0 0 1010 610" role="group" aria-label="States we serve">
+      {US_STATES.map(({ code, d, x, y, callout }) => {
         const area = byCode.get(code)
         const active = area?.active
         const label = `${area?.name ?? code}: ${active ? 'booking now' : 'not available yet'}`
-        const style = { gridRow: row + 1, gridColumn: col + 1 }
-        return onSelect ? (
-          <button key={code} role="listitem" style={style} title={label} aria-label={label}
-            className={`tile ${active ? 'on' : 'off'} ${selected === code ? 'selected' : ''}`}
-            onClick={() => onSelect(area)}>{code}</button>
-        ) : (
-          <span key={code} role="listitem" style={style} title={label} aria-label={label}
-            className={`tile ${active ? 'on' : 'off'}`}>{code}</span>
+        const cls = `state ${active ? 'on' : 'off'}${selected === code ? ' selected' : ''}`
+        const interactive = onSelect && area
+        const pick = () => onSelect(area)
+        const [lx, ly] = callout ?? [x, y]
+        return (
+          <g key={code} className={cls}
+            {...(interactive ? {
+              role: 'button', tabIndex: 0, 'aria-label': label, 'aria-pressed': selected === code,
+              onClick: pick,
+              onKeyDown: (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick() } },
+            } : { role: 'img', 'aria-label': label })}>
+            <title>{label}</title>
+            <path d={d} />
+            {callout && <line x1={x} y1={y} x2={lx - 14} y2={ly - 4} />}
+            <text x={lx} y={ly} className={callout ? 'callout' : undefined}>{code}</text>
+          </g>
         )
       })}
-    </div>
+    </svg>
   )
 }
