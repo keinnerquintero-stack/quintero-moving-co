@@ -56,7 +56,7 @@ export default function Services() {
                     <tr><th scope="row">Each special item</th><td>+ {formatMoney(150)}</td></tr>
                   </tbody>
                 </table>
-                <Link to={`/quote?service=${id}`} className="btn btn-primary">Get a {s.name.toLowerCase()} quote</Link>
+                <Link to={`/quote?service=${id}`} className="btn btn-primary">Get {/^[aeiou]/i.test(s.name) ? 'an' : 'a'} {s.name.toLowerCase()} quote</Link>
               </div>
             </article>
           )
