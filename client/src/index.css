@@ -500,6 +500,7 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px
 :root[data-theme] .photo-placeholder { background: var(--ph-bg); color: #111; }
 :root[data-theme] .photo-placeholder span { background: rgba(255, 255, 255, 0.92); }
 :root[data-theme] .hero-photo { height: clamp(10rem, 26vw, 20rem); }
+:root[data-theme] img.hero-photo, img.hero-photo { height: clamp(18rem, 40vw, 34rem); object-position: center 30%; }
 
 /* How booking works: colored band with filled cards */
 :root[data-theme] .section:has(.steps) { border-image: linear-gradient(var(--steps-bg) 0 0) fill 0 / / 0 100vmax; }
