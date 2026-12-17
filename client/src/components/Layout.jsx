@@ -52,7 +52,7 @@ export default function Layout() {
       <footer className="site-footer">
         <div className="wrap footer-row">
           <div>
-            <Logo small />
+            <Logo small onDark />
             <p>Licensed interstate mover serving all 50 states and Washington, DC.</p>
           </div>
           <div>

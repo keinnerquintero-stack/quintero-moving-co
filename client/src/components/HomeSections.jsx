@@ -7,7 +7,7 @@ export function TrustBar() {
   const items = [
     ['4.9★', 'average customer rating'],
     ['98%', 'of moves claim-free'],
-    ['51', 'states and DC served'],
+    ['50 + DC', 'states served'],
     ['1 day', 'to your firm quote'],
   ]
   return (
@@ -59,6 +59,7 @@ export function Reviews() {
       <div className="wrap section">
         <p className="eyebrow">Reviews</p>
         <h2>What families say after moving day</h2>
+        <p className="sample-note">Sample reviews written for this course project.</p>
         <ul className="reviews">
           {REVIEWS.map(([name, route, text]) => (
             <li key={name} className="review">

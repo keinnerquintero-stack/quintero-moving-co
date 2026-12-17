@@ -94,7 +94,8 @@ img { max-width: 100%; display: block; }
 .site-header { border-bottom: 1px solid var(--line); background: var(--paper); position: sticky; top: 0; z-index: 5; }
 .header-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4.5rem; }
 .brand { text-decoration: none; color: inherit; }
-.logo { display: inline-flex; align-items: center; gap: 0.6rem; }
+.logo { display: block; height: 3.1rem; width: auto; }
+.logo-small { height: 2.6rem; }
 .logo-mark { width: 2.6rem; height: auto; }
 .logo-word { font-family: var(--display); font-weight: var(--display-weight); font-size: 1.7rem; line-height: 0.9; color: var(--heading); display: flex; flex-direction: column; }
 .logo-sub { font-family: var(--sans); font-weight: 600; font-size: 0.72rem; letter-spacing: 0.04em; color: var(--ink-soft); }
@@ -611,6 +612,8 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px
 
 .reviews-section { background: var(--head-bg, var(--spruce-dark)); color: var(--head-ink, #fff); }
 .reviews-section h2 { color: var(--head-ink, #fff); }
+.reviews-section .eyebrow, .reviews-section .sample-note { color: var(--head-ink, #fff); opacity: 0.75; }
+.sample-note { font-size: 0.85rem; margin: -0.2rem 0 0; }
 .reviews { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
 .review { background: var(--card-bg, #fff); color: var(--ink); border-radius: var(--radius-panel); padding: 1.6rem; display: flex; flex-direction: column; }
 .review .stars { font-size: 1.2rem; margin: 0 0 0.6rem; }
