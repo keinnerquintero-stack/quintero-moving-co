@@ -295,8 +295,10 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px
 .segmented button:last-child { border-right: 0; }
 .segmented button[aria-pressed='true'] { background: var(--spruce); color: #fff; }
 
-.data { width: 100%; border-collapse: collapse; font-size: 0.95rem; display: block; overflow-x: auto; }
-.data thead, .data tbody, .data tfoot { display: table; width: 100%; table-layout: auto; }
+.data { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+/* Narrow screens: let wide tables scroll sideways. Header and body stay in one
+   table box, so their columns keep lining up. */
+@media (max-width: 760px) { .data { display: block; overflow-x: auto; } }
 .data th, .data td { text-align: left; padding: 0.65rem 0.6rem; border-bottom: 1px solid var(--line); vertical-align: top; }
 .data thead th { font-size: var(--step--1); color: var(--ink-soft); border-bottom: 2px solid var(--ink); }
 .data tbody tr:hover { background: var(--mist); }
