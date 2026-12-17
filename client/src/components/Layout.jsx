@@ -1,8 +1,10 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router'
 import { useAuth } from '../lib/auth.jsx'
 import Logo from './Logo.jsx'
 import QuotePopup from './QuotePopup.jsx'
+import BackToTop from './BackToTop.jsx'
+import { useScrollReveal } from '../lib/useScrollReveal.js'
 
 const YEAR = new Date().getFullYear()
 
@@ -13,6 +15,14 @@ export default function Layout() {
   const { pathname } = useLocation()
   const [lastPath, setLastPath] = useState(pathname)
   if (pathname !== lastPath) { setLastPath(pathname); setOpen(false) }
+  const [scrolled, setScrolled] = useState(false)
+  useScrollReveal(pathname)
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 40)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
 
   async function signOut() {
     await logout()
@@ -24,11 +34,11 @@ export default function Layout() {
       <a className="skip" href="#main">Skip to content</a>
       <div className="top-bar">
         <div className="wrap top-bar-row">
-          <span className="top-bar-rating"><span className="stars" aria-hidden="true">★★★★★</span> 4.9 from 1,200+ reviews (sample) · Free estimates</span>
+          <span className="top-bar-rating"><span className="stars" aria-hidden="true">★★★★★</span> 4.9 from 1,200+ reviews · Free estimates · Licensed and insured</span>
           <span className="top-bar-contact">Mon to Sat, 7 AM to 7 PM · <a href="tel:+18005550188">+1 (800) 555-0188</a></span>
         </div>
       </div>
-      <header className="site-header">
+      <header className={scrolled ? 'site-header scrolled' : 'site-header'}>
         <div className="wrap header-row">
           <Link to="/" className="brand" aria-label="Quintero Moving Co. home"><Logo /></Link>
           <button className="menu-toggle" aria-expanded={open} aria-controls="site-nav" onClick={() => setOpen(!open)}>
@@ -38,8 +48,8 @@ export default function Layout() {
             <NavLink to="/services">Services and pricing</NavLink>
             <NavLink to="/areas">Where we move</NavLink>
             <NavLink to="/status">Check a request</NavLink>
-            {user?.role === 'admin' && <NavLink to="/admin">Admin</NavLink>}
-            {user?.role === 'customer' && <NavLink to="/account">My moves</NavLink>}
+            {user?.role === 'admin' && <NavLink to="/admin">Dashboard</NavLink>}
+            {user?.role === 'customer' && <NavLink to="/account">Dashboard</NavLink>}
             {user
               ? <button className="link-button" onClick={signOut}>Sign out</button>
               : <NavLink to="/login">Sign in</NavLink>}
@@ -47,12 +57,12 @@ export default function Layout() {
           </nav>
         </div>
       </header>
-      <main id="main"><Outlet /></main>
+      <main id="main"><div key={pathname} className="page-enter"><Outlet /></div></main>
       <footer className="site-footer">
         <div className="wrap footer-row">
           <div>
             <Logo small onDark />
-            <p>Licensed interstate mover serving all 50 states and Washington, DC.</p>
+            <p>Licensed interstate mover serving all 50 states.</p>
           </div>
           <div>
             <p><strong>Call us</strong><br /><a href="tel:+18005550188">+1 (800) 555-0188</a></p>
@@ -66,6 +76,7 @@ export default function Layout() {
         <Link to="/quote" className="btn btn-primary">Free quote</Link>
       </div>
       <QuotePopup />
+      <BackToTop />
     </>
   )
 }

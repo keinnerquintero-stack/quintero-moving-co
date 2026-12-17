@@ -1,7 +1,7 @@
 import { describe, it, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { setupApp, client, createAdmin, signIn } from './helpers/setup.js';
-import { seedCatalog } from '../src/services/seed.js';
+import { SERVICES, seedCatalog } from '../src/services/seed.js';
 import { addDays, today } from '../src/utils/dates.js';
 
 describe('catalog: service areas, services, moving dates', () => {
@@ -40,17 +40,17 @@ describe('catalog: service areas, services, moving dates', () => {
     assert.equal((await admin.patch('/api/service-areas/ZZ').send({ active: false })).status, 404);
   });
 
-  it('lists the seeded service publicly and lets admins add and edit services', async () => {
+  it('lists the seeded services publicly and lets admins add and edit services', async () => {
     const list = await client(ctx.app).get('/api/services');
-    assert.equal(list.body.services.length, 1);
+    assert.equal(list.body.services.length, SERVICES.length);
     const created = await admin.post('/api/services').send({
       name: 'Packing Only', description: 'We pack, you move.', basePrice: 150, pricePerRoom: 90, pricePerBox: 3, interstateFee: 0
     });
     assert.equal(created.status, 201);
     const off = await admin.patch(`/api/services/${created.body.service._id}`).send({ active: false });
     assert.equal(off.body.service.active, false);
-    assert.equal((await client(ctx.app).get('/api/services')).body.services.length, 1);
-    assert.equal((await admin.get('/api/services?all=true')).body.services.length, 2);
+    assert.equal((await client(ctx.app).get('/api/services')).body.services.length, SERVICES.length);
+    assert.equal((await admin.get('/api/services?all=true')).body.services.length, SERVICES.length + 1);
   });
 
   it('rejects negative prices', async () => {

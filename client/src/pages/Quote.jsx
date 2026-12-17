@@ -6,7 +6,8 @@ import { useAuth } from '../lib/auth.jsx'
 import { Field, FormError, PhoneField } from '../components/Field.jsx'
 import { displayPhone } from '../lib/phone.js'
 import Estimate from '../components/Estimate.jsx'
-import { SPECIAL_ITEMS, addDays, formatDay, todayLocal } from '../lib/format.js'
+import { SPECIAL_ITEMS, addDays, formatDay, formatMoney, todayLocal } from '../lib/format.js'
+import { slugify } from '../lib/services.js'
 
 const emptyAddress = (state = '') => ({ street: '', city: '', state, zip: '' })
 
@@ -15,6 +16,10 @@ export default function Quote() {
   const { user } = useAuth()
   const { data } = useApi('/api/service-areas?active=true')
   const states = data?.areas ?? []
+  const services = useApi('/api/services').data?.services ?? []
+  const wanted = params.get('service')
+  const [serviceId, setServiceId] = useState('')
+  const pickedService = serviceId || services.find((s) => slugify(s.name) === wanted)?._id || services[0]?._id || ''
   const [form, setForm] = useState({
     contact: { name: user?.name ?? '', email: user?.email ?? '', phone: displayPhone(user?.phone) },
     pickup: emptyAddress(params.get('from') ?? ''),
@@ -48,7 +53,7 @@ export default function Quote() {
     e.preventDefault()
     setBusy(true); setErrors({}); setFormError('')
     try {
-      const { inquiry } = await api.post('/api/inquiries', form)
+      const { inquiry } = await api.post('/api/inquiries', { ...form, ...(pickedService && { service: pickedService }) })
       setResult(inquiry)
       window.scrollTo({ top: 0 })
     } catch (err) {
@@ -84,6 +89,19 @@ export default function Quote() {
       <p className="lede">You will see an estimate as soon as you send this. A coordinator then reviews it and sends your firm price.</p>
       <form onSubmit={submit} noValidate className="stack">
         <FormError error={formError} />
+        <fieldset>
+          <legend>Service</legend>
+          <div className="service-picker" role="radiogroup" aria-label="Service">
+            {services.map((s) => (
+              <label key={s._id} className={`service-option${pickedService === s._id ? ' picked' : ''}`}>
+                <input type="radio" name="service" value={s._id} checked={pickedService === s._id} onChange={() => setServiceId(s._id)} />
+                <strong>{s.name}</strong>
+                <span>From {formatMoney(s.basePrice)}</span>
+              </label>
+            ))}
+          </div>
+          {errors.service && <p className="error">{errors.service}</p>}
+        </fieldset>
         {addressFields('pickup', 'Moving from')}
         {addressFields('destination', 'Moving to')}
         <fieldset>

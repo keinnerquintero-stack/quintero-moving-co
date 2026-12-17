@@ -12,7 +12,11 @@ export default function QuotePopup() {
   const eligible = !seen && !/^\/(quote|admin|login|register|account)/.test(pathname)
 
   useEffect(() => {
-    if (!eligible) return undefined
+    // Leaving for a page where the popup does not belong (like the quote form) closes it.
+    if (!eligible) {
+      if (ref.current?.open) ref.current.close()
+      return undefined
+    }
     const timer = window.setTimeout(() => ref.current?.showModal(), 12000)
     return () => window.clearTimeout(timer)
   }, [eligible])

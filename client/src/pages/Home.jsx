@@ -28,7 +28,7 @@ export default function Home() {
             <h1 className="stencil">Every box.<br /><em>Every</em> state.</h1>
             <p className="lede">Tell us where you are going and how much you are bringing. You get an estimate right away, a firm quote from our team, and a moving date you pick yourself.</p>
             <ul className="hero-facts">
-              <li><strong>{active.length === 51 || !active.length ? '50 + DC' : `${active.length} of 51`}</strong> {active.length === 51 || !active.length ? 'states served' : 'service areas open'}</li>
+              <li><strong>All 50</strong> states served</li>
               <li><strong>2 min</strong> to request a quote</li>
               <li><strong>No account</strong> needed to start</li>
             </ul>
@@ -83,7 +83,7 @@ export default function Home() {
         <div className="wrap split">
           <div>
             <h2>Coast to coast, and the states in between</h2>
-            <p>We pick up and deliver in all 50 states and Washington, DC. Local moves within one state and long-distance moves across the country use the same crews and the same care.</p>
+            <p>We pick up and deliver in all 50 states. Local moves within one state and long-distance moves across the country use the same crews and the same care.</p>
             <Link to="/areas" className="btn btn-secondary">See where we move</Link>
           </div>
           <StateMap areas={areas} />

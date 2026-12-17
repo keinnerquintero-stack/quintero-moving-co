@@ -8,7 +8,7 @@ import Quote from './pages/Quote.jsx'
 import Status from './pages/Status.jsx'
 import Login from './pages/Login.jsx'
 import Register from './pages/Register.jsx'
-import { Account, AccountRequest } from './pages/Account.jsx'
+import { Account, AccountLayout, AccountMoves, AccountProfile, AccountRequest, AccountRequests } from './pages/Account.jsx'
 import NotFound from './pages/NotFound.jsx'
 import AdminLayout from './pages/admin/AdminLayout.jsx'
 import Overview from './pages/admin/Overview.jsx'
@@ -31,8 +31,13 @@ export default function App() {
         <Route path="status" element={<Status />} />
         <Route path="login" element={<Login />} />
         <Route path="register" element={<Register />} />
-        <Route path="account" element={<RequireRole role="customer"><Account /></RequireRole>} />
-        <Route path="account/requests/:id" element={<RequireRole role="customer"><AccountRequest /></RequireRole>} />
+        <Route path="account" element={<RequireRole role="customer"><AccountLayout /></RequireRole>}>
+          <Route index element={<Account />} />
+          <Route path="requests" element={<AccountRequests />} />
+          <Route path="requests/:id" element={<AccountRequest />} />
+          <Route path="moves" element={<AccountMoves />} />
+          <Route path="profile" element={<AccountProfile />} />
+        </Route>
         <Route path="admin" element={<RequireRole role="admin"><AdminLayout /></RequireRole>}>
           <Route index element={<Overview />} />
           <Route path="requests" element={<Requests />} />

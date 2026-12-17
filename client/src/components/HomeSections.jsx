@@ -1,4 +1,5 @@
 import { Link } from 'react-router'
+import { serviceIcon } from '../lib/services.js'
 
 // Marketing sections for the home page. Reviews are sample content for this
 // course project and are labeled as such in the footer.
@@ -7,7 +8,7 @@ export function TrustBar() {
   const items = [
     ['4.9★', 'average customer rating'],
     ['98%', 'of moves claim-free'],
-    ['50 + DC', 'states served'],
+    ['All 50', 'states served'],
     ['1 day', 'to your firm quote'],
   ]
   return (
@@ -22,10 +23,12 @@ export function TrustBar() {
 }
 
 const SERVICES = [
-  ['Local moves', 'Across town or across the county, billed from one simple quote.', 'M4 20V9l8-5 8 5v11h-5v-6H9v6z'],
-  ['Long-distance moves', 'State-to-state moves with a dedicated coordinator and tracking.', 'M3 17h2a2 2 0 104 0h6a2 2 0 104 0h2v-5l-3-4h-4V5H3z'],
-  ['Packing and supplies', 'Boxes, tape, wrap and a crew that packs room by room.', 'M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10'],
-  ['Specialty items', 'Pianos, safes, art and hot tubs with their own handling plan.', 'M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z'],
+  ['Local moves', 'Across town or across the county, billed from one simple quote.', 'local-move'],
+  ['Long-distance moves', 'State-to-state moves with one crew and a dedicated coordinator.', 'long-distance-move'],
+  ['Full-service moves', 'We pack, load, drive and unload, with padding and reassembly included.', 'full-service-move'],
+  ['Packing and unpacking', 'Boxes, tape, wrap and a crew that packs and unpacks room by room.', 'packing-and-unpacking'],
+  ['Specialty items', 'Pianos, safes, art and hot tubs with their own handling plan.', 'specialty-item-moving'],
+  ['Labor-only help', 'You bring the truck, our movers load or unload it for you.', 'labor-only-moving-help'],
 ]
 
 export function ServiceHighlights() {
@@ -34,12 +37,12 @@ export function ServiceHighlights() {
       <p className="eyebrow">What we do</p>
       <h2>Moving services for every kind of move</h2>
       <ul className="services-grid">
-        {SERVICES.map(([title, text, d]) => (
+        {SERVICES.map(([title, text, slug]) => (
           <li key={title} className="service-card">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d={d} /></svg>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d={serviceIcon(slug)} /></svg>
             <h3>{title}</h3>
             <p>{text}</p>
-            <Link to="/services">Learn more</Link>
+            <Link to={`/services#${slug}`}>Learn more</Link>
           </li>
         ))}
       </ul>

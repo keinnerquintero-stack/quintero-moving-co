@@ -12,11 +12,25 @@ export const STARTER_SERVICE = {
   interstateFee: 1200
 };
 
+// Full-Service Move keeps the highest base price so it stays the default
+// service when a quote request does not name one.
+export const SERVICES = [
+  STARTER_SERVICE,
+  { name: 'Local Move', description: 'A crew and truck for moves within the same state, from studio apartments to family homes. Ideal when you are packed and ready to go.', basePrice: 300, pricePerRoom: 140, pricePerBox: 3, interstateFee: 900 },
+  { name: 'Long-Distance Move', description: 'State-to-state moves with one crew from pickup to delivery, a dedicated coordinator and a guaranteed delivery window.', basePrice: 400, pricePerRoom: 190, pricePerBox: 4, interstateFee: 1400 },
+  { name: 'Packing and Unpacking', description: 'We bring boxes, tape and wrap and pack room by room, then unpack and set up the kitchen and bedrooms at your new home.', basePrice: 250, pricePerRoom: 150, pricePerBox: 6, interstateFee: 1200 },
+  { name: 'Specialty Item Moving', description: 'Pianos, safes, gun cabinets, artwork, pool tables and hot tubs, each with its own handling plan, equipment and padding.', basePrice: 350, pricePerRoom: 60, pricePerBox: 3, interstateFee: 900 },
+  { name: 'Labor-Only Moving Help', description: 'You bring the truck or container, our movers load or unload it. Perfect for rental trucks and portable storage units.', basePrice: 180, pricePerRoom: 90, pricePerBox: 2, interstateFee: 0 },
+  { name: 'Apartment and Small Moves', description: 'Studios, one-bedroom apartments and dorm rooms, with elevator and stair handling included and flexible same-week dates.', basePrice: 220, pricePerRoom: 120, pricePerBox: 3, interstateFee: 800 },
+];
+
 export async function seedCatalog() {
   await ServiceArea.bulkWrite(US_STATES.map(([code, name]) => ({
     updateOne: { filter: { code }, update: { $setOnInsert: { code, name, active: true } }, upsert: true }
   })));
-  await Service.updateOne({ name: STARTER_SERVICE.name }, { $setOnInsert: STARTER_SERVICE }, { upsert: true });
+  await Service.bulkWrite(SERVICES.map((svc) => ({
+    updateOne: { filter: { name: svc.name }, update: { $setOnInsert: svc }, upsert: true }
+  })));
   return { areas: await ServiceArea.countDocuments(), services: await Service.countDocuments() };
 }
 

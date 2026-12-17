@@ -31,7 +31,7 @@ export default function Areas() {
               <h2>{areas.length - off.length} of {areas.length || 51} areas open</h2>
               {off.length > 0
                 ? <p>Not booking right now: {off.map((a) => a.name).join(', ')}.</p>
-                : <p>Every state and Washington, DC are open for booking.</p>}
+                : <p>All 50 states are open for booking.</p>}
             </div>
           )}
         </div>

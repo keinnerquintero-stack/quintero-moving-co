@@ -19,7 +19,7 @@ export async function requireActiveArea(code) {
   return area;
 }
 
-export const listServices = (filter = {}) => Service.find(filter).sort({ basePrice: 1 });
+export const listServices = (filter = {}) => Service.find(filter).sort({ basePrice: -1, name: 1 });
 
 export async function updateService(id, changes) {
   const service = await Service.findByIdAndUpdate(id, changes, { new: true, runValidators: true });
