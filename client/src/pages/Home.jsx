@@ -28,7 +28,7 @@ export default function Home() {
             <h1 className="stencil">Every box.<br /><em>Every</em> state.</h1>
             <p className="lede">Tell us where you are going and how much you are bringing. You get an estimate right away, a firm quote from our team, and a moving date you pick yourself.</p>
             <ul className="hero-facts">
-              <li><strong>{active.length || 51} of 51</strong> service areas open</li>
+              <li><strong>{active.length === 51 || !active.length ? '50 + DC' : `${active.length} of 51`}</strong> {active.length === 51 || !active.length ? 'states served' : 'service areas open'}</li>
               <li><strong>2 min</strong> to request a quote</li>
               <li><strong>No account</strong> needed to start</li>
             </ul>
@@ -91,7 +91,7 @@ export default function Home() {
       </section>
 
       <section className="wrap section split split-photo">
-        <Photo slot="packing" className="side-photo" alt="A mover wrapping a framed picture in padding"
+        <Photo slot="packing" className="side-photo" alt="Hands sealing a moving box with a tape gun"
           spec="Packing detail: hands wrapping or taping. Portrait, 1200 × 1500 px." />
         <div>
           <h2>Packed like it is ours</h2>

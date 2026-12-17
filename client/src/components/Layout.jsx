@@ -25,7 +25,7 @@ export default function Layout() {
       <a className="skip" href="#main">Skip to content</a>
       <div className="top-bar">
         <div className="wrap top-bar-row">
-          <span className="top-bar-rating"><span className="stars" aria-hidden="true">★★★★★</span> 4.9 from 1,200+ reviews · Free estimates · Licensed and insured</span>
+          <span className="top-bar-rating"><span className="stars" aria-hidden="true">★★★★★</span> 4.9 from 1,200+ reviews (sample) · Free estimates</span>
           <span className="top-bar-contact">Mon to Sat, 7 AM to 7 PM · <a href="tel:+18005550188">+1 (800) 555-0188</a></span>
         </div>
       </div>
