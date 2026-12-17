@@ -28,17 +28,21 @@ export default function Services() {
         </nav>
       )}
       <div className="service-list">
-        {services.map((s, i) => {
+        {services.map((s) => {
           const id = slugify(s.name)
           return (
             <article key={s._id} id={id} className={`service${hash === `#${id}` ? ' highlighted' : ''}`}>
-              {i === 0
-                ? <Photo slot="service" className="service-photo" alt="Movers carrying a sofa into a home"
-                    spec="Service photo: crew carrying furniture. Landscape, 1600 × 1000 px." />
-                : <div className="service-visual" aria-hidden="true">
+              <Photo
+                slot={id === 'full-service-move' ? 'service' : `services/${id}`}
+                className="service-photo"
+                alt={id === 'full-service-move' ? 'Movers carrying a sofa into a home' : `${s.name} by Quintero Moving Co.`}
+                fallback={
+                  <div className="service-visual" aria-hidden="true">
                     <svg viewBox="0 0 24 24"><path d={serviceIcon(s.name)} /></svg>
                     <span>{s.name}</span>
-                  </div>}
+                  </div>
+                }
+              />
               <div className="service-body">
                 <h2>{s.name}</h2>
                 <p>{s.description}</p>
