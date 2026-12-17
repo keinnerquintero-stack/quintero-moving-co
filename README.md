@@ -65,7 +65,7 @@ Copy `server/.env.example` to `server/.env`, then edit it:
 - `ADMIN_PASSWORD`: choose a password of 12+ characters
 
 ```bash
-npm run seed             # 50 states + DC, starter service, admin, demo customer
+npm run seed             # 50 states + DC, 7 services, admin, demo customer
 npm start                # open http://localhost:4000
 ```
 
@@ -78,7 +78,11 @@ Demo logins after seeding:
 
 For development with hot reload, run `npm run dev --prefix server` and `npm run dev --prefix client` in two terminals and open http://localhost:5173.
 
-### Run the tests
+## Deploy
+
+The app deploys to **Render** (web service) with **MongoDB Atlas** (database) using the `render.yaml` blueprint. Step-by-step guide: [docs/06-DEPLOYMENT.md](docs/06-DEPLOYMENT.md).
+
+## Run the tests
 
 ```bash
 npm test   # needs MongoDB at mongodb://127.0.0.1:27017, or set TEST_MONGO_URI

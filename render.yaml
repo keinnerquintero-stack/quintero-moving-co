@@ -1,0 +1,33 @@
+# Render Blueprint: one web service that serves the API and the built React app.
+# MongoDB lives on MongoDB Atlas; paste its connection string as MONGO_URI.
+services:
+  - type: web
+    name: quintero-moving-co
+    runtime: node
+    plan: free
+    buildCommand: npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "22.12.0"
+      - key: NODE_ENV
+        value: production
+      - key: TRUST_PROXY
+        value: "1"
+      - key: CLIENT_DIST
+        value: ../client/dist
+      - key: LOG_LEVEL
+        value: info
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: SEED_ON_START
+        value: "1"
+      - key: SEED_DEMO
+        value: "1"
+      - key: MONGO_URI
+        sync: false
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
