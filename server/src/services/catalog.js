@@ -7,7 +7,7 @@ import { addDays, today } from '../utils/dates.js';
 export const listAreas = (filter = {}) => ServiceArea.find(filter).sort({ name: 1 });
 
 export async function updateArea(code, changes) {
-  const area = await ServiceArea.findOneAndUpdate({ code: code.toUpperCase() }, changes, { new: true, runValidators: true });
+  const area = await ServiceArea.findOneAndUpdate({ code: code.toUpperCase() }, changes, { returnDocument: 'after', runValidators: true });
   if (!area) throw createError(404, 'Service area not found');
   return area;
 }
@@ -22,7 +22,7 @@ export async function requireActiveArea(code) {
 export const listServices = (filter = {}) => Service.find(filter).sort({ basePrice: -1, name: 1 });
 
 export async function updateService(id, changes) {
-  const service = await Service.findByIdAndUpdate(id, changes, { new: true, runValidators: true });
+  const service = await Service.findByIdAndUpdate(id, changes, { returnDocument: 'after', runValidators: true });
   if (!service) throw createError(404, 'Service not found');
   return service;
 }
@@ -46,7 +46,7 @@ export async function availability(from, to) {
 }
 
 export async function updateDate(date, changes) {
-  const rec = await MovingDate.findOneAndUpdate({ date }, { $set: changes }, { new: true, upsert: true, runValidators: true, setDefaultsOnInsert: true });
+  const rec = await MovingDate.findOneAndUpdate({ date }, { $set: changes }, { returnDocument: 'after', upsert: true, runValidators: true, setDefaultsOnInsert: true });
   if (rec.capacity < rec.booked) throw createError(409, `${rec.booked} moves are already booked that day`);
   return rec;
 }
@@ -57,7 +57,7 @@ export async function reserveSlot(date) {
   const rec = await MovingDate.findOneAndUpdate(
     { date, blackout: false, $expr: { $lt: ['$booked', '$capacity'] } },
     { $inc: { booked: 1 } },
-    { new: true }
+    { returnDocument: 'after' }
   );
   if (!rec) throw createError(409, 'That moving date is no longer available. Please pick another day.');
   return rec;

@@ -45,7 +45,7 @@ export function adminRouter() {
 
   r.patch('/customers/:id', admin, body(z.object({ name, email, phone }).partial()
     .refine((v) => Object.keys(v).length > 0, 'Nothing to update')), async (req, res) => {
-    const user = await User.findOneAndUpdate({ _id: objectId.parse(req.params.id), role: 'customer' }, req.body, { new: true, runValidators: true });
+    const user = await User.findOneAndUpdate({ _id: objectId.parse(req.params.id), role: 'customer' }, req.body, { returnDocument: 'after', runValidators: true });
     if (!user) throw createError(404, 'Customer not found');
     res.json({ customer: user });
   });

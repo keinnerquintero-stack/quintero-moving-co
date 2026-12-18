@@ -40,7 +40,7 @@ export async function acceptQuote(quote, inquiry, actor) {
   if (quote.validUntil < today()) throw createError(409, 'This quote has expired. Please request a new one.');
   await reserveSlot(quote.moveDate);
   // Flip status atomically so a double click cannot accept twice.
-  const updated = await Quote.findOneAndUpdate({ _id: quote._id, status: 'pending' }, { status: 'accepted', respondedAt: new Date() }, { new: true });
+  const updated = await Quote.findOneAndUpdate({ _id: quote._id, status: 'pending' }, { status: 'accepted', respondedAt: new Date() }, { returnDocument: 'after' });
   if (!updated) { await releaseSlot(quote.moveDate); throw createError(409, 'This quote is no longer open'); }
   const booking = await Booking.create({
     referenceCode: inquiry.referenceCode,
