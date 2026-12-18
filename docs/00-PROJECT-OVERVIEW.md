@@ -1,7 +1,7 @@
 # Project Overview: Moving Company Web App (Course 9 Portfolio Project)
 
-**Status:** Scope approved 2026-12-16. API and React app built and tested; waiting on photos, then deploy.
-**Last updated:** 2026-12-16
+**Status:** Deployed 2026-12-18 at https://quintero-moving-co.onrender.com (Render + MongoDB Atlas). All features built, 36 API tests passing, live site checked end to end. Submission files prepared.
+**Last updated:** 2026-12-18
 
 ## What we are building
 An online application for a packers-and-movers company whose leads have declined for three quarters. Customers can submit an inquiry, get a quote based on the details they give, and book a moving date. Admins manage the service areas, the moving dates, the customer contacts, and they price and confirm quotes and bookings.
@@ -25,4 +25,5 @@ Name: **Quintero Moving Co.** Service area: all 50 US states plus DC (each can b
 | 02-ARCHITECTURE-AND-PLANNING.md | 02 Architecture and plan |
 | 03-UX-UI-DESIGN.md | Design system and photo specs |
 | 05-TESTING-AND-QA.md | Test results |
+| 06-DEPLOYMENT.md | Render + Atlas deployment |
 | decisions/ARCHITECTURE-DECISIONS.md | ADR log |

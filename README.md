@@ -4,16 +4,30 @@ A full-stack MERN web app for a packers-and-movers company that is taking its bu
 
 Built for the Course 9 portfolio project (Moving Company option) of the UCSB PaCE Full Stack Development program.
 
+## Live demo
+
+**https://quintero-moving-co.onrender.com** (free hosting: the first visit after a quiet period can take about a minute to wake up)
+
+| Role | Email | Password |
+|---|---|---|
+| Admin | `admin@test.com` | `Admintest123` |
+| Customer | `customer@quinteromoving.test` | `demo-customer-2026` |
+
+You can also request a quote as a guest without signing in. These are demo accounts on a demo site.
+
 ![Home page](docs/screenshots/01-home.png)
 
 ## Features
 
 **Customers and guests**
-- Request a quote without an account and get a reference code, or register to keep every move in one dashboard
-- Instant estimate from home size, box count, special items and interstate distance
+- Request a quote without an account and get a reference code, or register (with a confirm-password check) to keep every move in one dashboard
+- Seven services, each with its own photo, description and price table: full-service, local, long-distance, packing and unpacking, specialty items, labor-only help, apartment and small moves
+- Instant estimate from the chosen service, home size, box count, special items and interstate moves
 - See which states are served on an interactive US map
 - Accept or decline the firm quote, which books the moving date
 - Reschedule or cancel their own booking (only the original requester can change the date)
+- Customer dashboard with the same sidebar layout as the admin one: counts, next move, quote requests, moves and profile
+- Responsive on phones, with page and scroll animations that switch off for visitors who prefer reduced motion
 
 **Admins**
 - Overview of new requests, pending quotes, bookings to confirm and the next 14 days
@@ -33,7 +47,8 @@ Built for the Course 9 portfolio project (Moving Company option) of the UCSB PaC
 | Database | MongoDB with Mongoose |
 | Auth | Sessions in MongoDB (express-session + connect-mongo), argon2 password hashing |
 | Security | helmet, rate limiting, zod validation, CSRF header check, env validation at startup |
-| Testing | node:test + supertest against a real MongoDB; Playwright walkthrough |
+| Testing | node:test + supertest against a real MongoDB (36 tests); Playwright walkthrough, also run against the live site |
+| Hosting | Render (web service) + MongoDB Atlas, configured by `render.yaml` |
 
 ## Project structure
 
@@ -65,7 +80,7 @@ Copy `server/.env.example` to `server/.env`, then edit it:
 - `ADMIN_PASSWORD`: choose a password of 12+ characters
 
 ```bash
-npm run seed             # 50 states + DC, 7 services, admin, demo customer
+npm run seed             # service areas, 7 services, admin, demo customer
 npm start                # open http://localhost:4000
 ```
 
@@ -121,10 +136,16 @@ All state-changing requests must send `X-Requested-With: fetch`. Errors come bac
 
 | | |
 |---|---|
-| ![Quote sent](docs/screenshots/03-quote-sent.png) | ![Guest quote](docs/screenshots/07-guest-quote.png) |
-| ![Admin overview](docs/screenshots/04-admin-overview.png) | ![Quote builder](docs/screenshots/06-admin-quote-builder.png) |
-| ![Bookings](docs/screenshots/09-admin-bookings.png) | ![Calendar](docs/screenshots/10-admin-calendar.png) |
+| ![Services](docs/screenshots/02-services.png) | ![Where we move](docs/screenshots/03-areas.png) |
+| ![Quote form](docs/screenshots/04-quote-form.png) | ![Quote sent](docs/screenshots/05-quote-sent.png) |
+| ![Guest quote](docs/screenshots/06-guest-quote.png) | ![Customer dashboard](docs/screenshots/07-customer-dashboard.png) |
+| ![Admin overview](docs/screenshots/08-admin-overview.png) | ![Quote builder](docs/screenshots/09-admin-quote-builder.png) |
+| ![Bookings](docs/screenshots/10-admin-bookings.png) | ![Moving dates](docs/screenshots/11-admin-calendar.png) |
+| ![Service areas](docs/screenshots/12-admin-areas.png) | ![Customers](docs/screenshots/13-admin-customers.png) |
+| ![Phone](docs/screenshots/14-mobile-home.png) | ![Tests](docs/screenshots/15-tests.png) |
+
+Photos were supplied by the author from stock image sites. Ratings, reviews and license numbers on the site are sample content.
 
 ## Documentation
 
-Planning and decisions live in [`docs/`](docs/).
+Planning, design, testing and deployment notes live in [`docs/`](docs/): requirements (01), architecture (02), design (03), testing (05), deployment (06) and the decision log.

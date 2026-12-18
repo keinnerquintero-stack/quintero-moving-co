@@ -56,14 +56,15 @@ Indexes: User.email unique; MovingDate.date unique; Inquiry {customer, preferred
 Middleware: `requireAuth`, `requireRole('admin')`, ownership check in services. Centralized error handler returns `{error: {message, code}}`.
 
 ## 5. Front-end routes
-Public: `/`, `/services`, `/areas`, `/quote`, `/quote/status`, `/login`, `/register`
-Customer: `/account`, `/account/inquiries`, `/account/quotes/:id`, `/account/bookings`
-Admin: `/admin`, `/admin/inquiries`, `/admin/quotes`, `/admin/bookings`, `/admin/areas`, `/admin/dates`, `/admin/customers`, `/admin/services`
+Public: `/`, `/services` (with `#service-slug` anchors), `/areas`, `/quote?service=slug`, `/status`, `/login`, `/register`
+Customer (shared sidebar dashboard): `/account` (overview), `/account/requests`, `/account/requests/:id`, `/account/moves`, `/account/profile`
+Admin (same sidebar layout): `/admin` (overview), `/admin/requests`, `/admin/requests/:id`, `/admin/bookings`, `/admin/calendar`, `/admin/areas`, `/admin/customers`, `/admin/services`
 Route guards on the client for UX; the server is the real gate.
 
 ## 6. Milestones (MVP first, then expand)
 | # | Milestone | Done when |
 |---|---|---|
+| | **All ten milestones are complete (2026-12-18).** | |
 | M1 | Repo scaffold, env validation, DB connect, health route, CI-free test runner | `npm test` passes, first commits pushed |
 | M2 | Auth (register/login/logout/me), seeded admin | Integration tests pass |
 | M3 | Service areas + one seeded service + moving dates | Public lists work, admin CRUD tested |
@@ -76,7 +77,7 @@ Route guards on the client for UX; the server is the real gate.
 | M10 | Deploy to Render + Atlas | Production smoke test |
 
 ## 7. Git strategy
-`main` protected-by-habit; feature branches per milestone (`feat/auth`, `feat/inquiries`...), small descriptive commits, merge when tests pass. `.env` never committed; `.env.example` documents the variables.
+Single developer working on `main` with many small, descriptive conventional commits (`feat:`, `fix:`, `chore:`), pushed after tests pass. Every push to `main` redeploys on Render. `.env` never committed; `.env.example` documents the variables.
 
 ## 8. Testing approach
-API integration tests on an in-memory MongoDB (mongodb-memory-server) for every FR, including negative cases (wrong role, not owner, duplicate, past date, outside service area). Unit tests for pricing and validators.
+API integration tests (node:test + supertest) against a real MongoDB server, one throwaway database per test file, covering every FR including negative cases (wrong role, not owner, duplicate, past date, outside service area, full day). A Playwright walkthrough covers the browser flows and was also run against the live site.

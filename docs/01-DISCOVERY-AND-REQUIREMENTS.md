@@ -1,6 +1,6 @@
 # 01 Discovery and Requirements
 
-**Last updated:** 2026-12-16 · **Quality gate 01:** passed pending Keinner's confirmation of the open decisions in section 7.
+**Last updated:** 2026-12-18 · **Quality gate 01:** passed. Decisions in section 7 confirmed by Keinner; all requirements below are built and verified (see 05-TESTING-AND-QA.md).
 
 ## 1. Objective
 Turn the official problem statement and the instructor's Dec 10 interpretation into a confirmed, testable requirement set before any code is written.
@@ -50,7 +50,7 @@ Turn the official problem statement and the instructor's Dec 10 interpretation i
 - FR-10 Manage available moving dates (capacity per day, blackout dates).
 - FR-11 View all inquiries, price them into quotes, and confirm or reject bookings.
 - FR-12 View and maintain all customer contact details (including room and box counts on inquiries).
-- FR-13 Maintain the service catalogue (description, base price). MVP ships one seeded service.
+- FR-13 Maintain the service catalogue (description, base price). The MVP started with one seeded service; the final app seeds seven, each with its own photo.
 - FR-14 Dashboard summary: new inquiries, pending quotes, upcoming bookings.
 
 ## 5. Non-functional requirements
@@ -76,5 +76,5 @@ Turn the official problem statement and the instructor's Dec 10 interpretation i
 
 ## 8. Risks and unknowns
 - No due date, rubric or pass mark has been stated by the program.
-- Deployment (Atlas + Render) was never demonstrated before Dec 15; recording of Dec 15 not reviewed yet.
-- Images: Keinner will supply photos; placeholders until then.
+- Deployment: resolved. Deployed to Render + Atlas on 2026-12-18 using a render.yaml blueprint.
+- Images: resolved. Keinner supplied the logo and all photos (hero, packing, and one per service).

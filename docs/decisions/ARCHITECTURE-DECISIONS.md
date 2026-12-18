@@ -12,3 +12,6 @@
 | ADR-008 | Service areas are the 50 states + DC, all active by default | Accepted | Keinner chose nationwide coverage on 2026-12-16 |
 | ADR-009 | CSRF defense via required X-Requested-With header + SameSite=lax cookies | Accepted | SPA on same origin; no token plumbing needed |
 | ADR-010 | Moving dates stored as YYYY-MM-DD strings; only exceptions stored | Accepted | No time-zone drift; atomic slot reservation with $expr |
+| ADR-011 | Royal is the only design; the temporary theme picker was removed | Accepted | Keinner chose it on 2026-12-17 after comparing seven palettes |
+| ADR-012 | Customers and admins share one sidebar dashboard layout | Accepted | Consistent look; customers simply see fewer menu items |
+| ADR-013 | Render Blueprint (render.yaml) with SEED_ON_START=1 | Accepted | Free plan has no shell; the seed is idempotent, so it runs safely on every start |
